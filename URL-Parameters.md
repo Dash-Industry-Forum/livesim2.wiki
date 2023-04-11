@@ -1,7 +1,7 @@
 
 ## Parameters implemented in livesim1 and livesim2
 
-The following table should include all URL parameters in either livesim1 or livesim2
+The following table should include all URL parameters in either [livesim1][livesim1] or livesim2
 
 | Parameter | Values | Description | livesim2 | livesim1 |
 | --------- | ------ | ----------- | -------- | -------- |
@@ -38,3 +38,5 @@ The following table should include all URL parameters in either livesim1 or live
 | snr | int | Set startNumber in MPD. -1 translates to no value in MPD (fallback to default = 1) |Yes|Yes|
 | spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
 | sidx | 1 (=true) | Insert sidx box in every segment |No|Yes|
+
+[livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator

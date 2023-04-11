@@ -4,8 +4,8 @@
 source for testing evaluation of clients and other system components.
 
 The URL structure used is very close to
-`livesim1` [dash-live-source-simulator].
-Many features from `livesim1` are not yet implemented, but instead there are new features, much wider content support,
+`dash-live-source-simulator (livesim1)` [livesim1].
+Many features from [livesim1][livesim1] are not yet implemented, but instead there are new features, much wider content support,
 and easier deployment.
 
 All controlling parameters are coded as `/key_val` parts of the URL and inserted before the actual asset part of the
@@ -20,7 +20,7 @@ This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit in
 If you want to sponsor further development of this project, you can contact Eyevinn Technology directly, or convince your organisation
 to sponsor Eyevinn or other development organisation to achieve the improvements or new issues you desire.
 
-[dash-live-source-simulator]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator.wiki
+[livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator.wiki
 [DASH-IF]: http://dashif.org/
 [Eyevinn]: (https://www.eyevinn.se)
 [members]: http://dashif.org/members/
