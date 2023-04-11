@@ -20,4 +20,4 @@ that to define the publishTime. In case of a non-zero `availabilityTimeOffset` v
 the publishTime is shifted with the same amount to signal that the last segment in
 the MPD is available that same amount earlier than its end time.
 
-The publishTime value is cropped to millisecond accuracy with trailing zeroes supressed.
+The publishTime value is cropped to millisecond accuracy with trailing zeroes suppressed.

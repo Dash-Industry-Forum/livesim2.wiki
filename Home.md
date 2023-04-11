@@ -12,6 +12,7 @@ All controlling parameters are coded as `/key_val` parts of the URL and inserted
 URL.
 
 ## By whom
+
 This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit industry association established to catalyze the adoption of MPEG-DASH. The base of this service has been made developed and made available by [Eyevinn Technology][Eyevinn] which is one of many [members] of DASH-IF.
 
 ## Sponsoring or Specific Feature Requests
