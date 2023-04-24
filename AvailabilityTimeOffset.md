@@ -26,7 +26,7 @@ segment is available, and the `publishTime@MPD` is updated to signal that time.
 
 ### Full segments
 
-Another use case is for full segments. This is specfied by not having a chunk duration set in the
+Another use case is for full segments. This is specified by not having a chunk duration set in the
 URL. In this case, full segments are made available earlier, and the MPD is changed to reflect that
 by publishing segments at a shifted time, as also reflected by `publishTime@MPD` value.
 
@@ -34,7 +34,7 @@ A special case is an `infinite` value of `availabilityTimeOffset`. This means th
 are available. In `livesim2`, that value can only be used together with `SegmentTemplate with $Number$`,
 and not with `SegmentTimeline`.
 
-The infinite availabilitityTimeOffset is signaled in the URL as
+An infinite `availabilitityTimeOffset` is signaled in the URL as
 
     ato_inf/
 
