@@ -24,7 +24,7 @@ The following table should include all URL parameters in either [livesim1][lives
 | modulo | int > 0 | Make this number of time-limited sessions every hour |*No*|Yes|
 | tfdt | 1 (=true) | Use 32-bit tfdt (needs more recent availabilityStartTime) |*No*|Yes|
 | cont | 1 (=true) | Continuous update of MPD AST and segNr |*No*|Yes|
-| periods | int > 0 | Make this number of periods per hour |*No*|Yes|
+| periods | int > 0 | Make this number of periods per hour |Yes|Yes|
 | xlink | int > 0 | Make this number of xlink periods per hour |*No*|Yes|
 | etp | int > 0 | Make this number of early terminated periods per hour |*No*|Yes|
 | etpDuration | int > 0 | Add a presentation duration for multiple periods |*No*|Yes|
