@@ -14,9 +14,9 @@ The following table should include all URL parameters in either [livesim1][lives
 | timesubsdur | int > 0 |Cue duration of generated time subtitles in ms (default 900) |Yes|**No**|
 | timesubsreg | 0 or 1 |TTML region 0 (bottom) or 1 (top) for time subtitles |Yes|**No**|
 | start or ast | int >= 0 | Sets the availabilityStartTime relative to Epoch |Yes|Yes|
-| stop | int > 0 | Sets the stop time (for time-limited events) |*No*|Yes|
-| startrel | int | Sets relative startTime via Location with start parameter |*No*|Yes|
-| stoprel | int |  Sets relative stopTime via Location with stop parameter |*No*|Yes|
+| stop | int > 0 | Sets the stop time (for time-limited events) |Yes|Yes|
+| startrel | int | Sets relative startTime via Location with start parameter |Yes|Yes|
+| stoprel | int |  Sets relative stopTime via Location with stop parameter |Yes|Yes|
 | dur | int | Sets a presentation duration for multiple periods |*No*|Yes|
 | timeoffset | int | Sets time offset in second vs NTP |*No*|Yes|
 | init | int > 0 | Offset time for early init segment availability |*No*|Yes|
