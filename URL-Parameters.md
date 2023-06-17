@@ -11,8 +11,9 @@ The following table should include all URL parameters in either [livesim1][lives
 | chunkdur | float| Chunk duration for on-the-fly chunking|Yes|Yes|
 | ltgt | int | Low-latency target in milliseconds |Yes|**No**|
 | timesubsstpp | string | List of comma-separated languages with auto-generated `stpp` subtitles |Yes|**No**|
+| timesubswvtt | string | List of comma-separated languages with auto-generated `wvtt` subtitles |Yes|**No**|
 | timesubsdur | int > 0 |Cue duration of generated time subtitles in ms (default 900) |Yes|**No**|
-| timesubsreg | 0 or 1 |TTML region 0 (bottom) or 1 (top) for time subtitles |Yes|**No**|
+| timesubsreg | 0 or 1 | Region 0 (bottom) or 1 (top) for time subtitles |Yes|**No**|
 | start or ast | int >= 0 | Sets the availabilityStartTime relative to Epoch |Yes|Yes|
 | stop | int > 0 | Sets the stop time (for time-limited events) |Yes|Yes|
 | startrel | int | Sets relative startTime via Location with start parameter |Yes|Yes|
