@@ -17,10 +17,13 @@ This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit in
 
 ## Sponsoring or Specific Feature Requests
 
-If you want to sponsor further development of this project, you can contact Eyevinn Technology directly, or convince your organisation
-to sponsor Eyevinn or other development organisation to achieve the improvements or new issues you desire.
+DASH-IF has sponsored work to [[transition from livesim to livesim2|Sponsored-transition-from-livesim1-to-livesim2]].
+
+If you want to sponsor further development of this project, you can contact [Eyevinn Technology][eyevinn] directly,
+or convince your organisation to sponsor Eyevinn or other development organisation to achieve the improvements or
+new issues you desire.
 
 [livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator.wiki
 [DASH-IF]: http://dashif.org/
-[Eyevinn]: (https://www.eyevinn.se)
+[Eyevinn]: https://www.eyevinntechnology.se
 [members]: http://dashif.org/members/
