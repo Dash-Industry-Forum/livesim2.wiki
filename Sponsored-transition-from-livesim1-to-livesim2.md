@@ -13,7 +13,7 @@ The ongoing/finished work is:
 
 For more planned activities see the [project][pt] and the [issue list][il].
 
-## Contract scope:
+**Contract scope**
 
 Consultant will provide the following services to DASH-IF:
 
