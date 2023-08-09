@@ -39,15 +39,6 @@ b. With each sprint, the DASH-IF and Consultant will agree on what are the
 priority issues that the DASH-IF would like addressed.
 ```
 
-The currently planned work and status is:
-
-| Nr | What | Issue | PR | Status |
-| -- | ---- | ----- | -- | ------ |
-| 1  | Add automatic TLS certificates | [#24][I24] | [#57][P57] | Done |
-| 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | In Review |
-| 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
-| 4  | Add DASH-IF thumbnail support | [#47][I47] | ? | Ongoing |
-
 [ev]: https://www.eyevinntechnology.se
 [I24]: https://github.com/Dash-Industry-Forum/livesim2/issues/24
 [I47]: https://github.com/Dash-Industry-Forum/livesim2/issues/47
