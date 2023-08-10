@@ -15,9 +15,9 @@ For more planned activities see the [project][pt] and the [issue list][il].
 
 **Contract scope**
 
+```
 Consultant will provide the following services to DASH-IF:
 
-```
 a. Migrate the live services from Livesim1 to Livesim2
 i. Retire Livesim1 and replace it with Livesim2.
 ii. Move it from AWS to Linode.
