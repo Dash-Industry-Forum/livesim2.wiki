@@ -19,18 +19,17 @@ For more planned activities see the [project][pt] and the [issue list][il].
 Consultant will provide the following services to DASH-IF:
 
 a. Migrate the live services from Livesim1 to Livesim2
-i. Retire Livesim1 and replace it with Livesim2.
-ii. Move it from AWS to Linode.
-iii. Provide tutorial and package for easy set up of Livesim2 as a local
+  i. Retire Livesim1 and replace it with Livesim2.
+  ii. Move it from AWS to Linode.
+  iii. Provide tutorial and package for easy set up of Livesim2 as a local
 service.
-iv. Adding automatic TLS-certificates from Let's Encrypt
+  iv. Adding automatic TLS-certificates from Let's Encrypt
 b. Develop new features and fix bugs whose priority is described by the
 DASH-IF.
-i. Support for less perfect content (29.97fps and audio not matching
-video).
-ii. Negative test cases
-iii. Features that are missing from Livesim2 according to a prioritized
-list provided by DASH-IF.
+  i. Support for less perfect content (29.97fps and audio not matching video).
+  ii. Negative test cases
+  iii. Features that are missing from Livesim2 according to a prioritized
+       list provided by DASH-IF.
 
 MILESTONES and DELIVERABLES
 a. No milestones are defined upfront, as the work is expected to be
