@@ -9,7 +9,8 @@ The ongoing/finished work is:
 | 1  | Add automatic TLS certificates | [#24][I24] | [#57][P57] | Done |
 | 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | Machine up, waiting for DNS entry |
 | 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
-| 4  | Add DASH-IF thumbnail support | [#47][I47] | ? | Ongoing |
+| 4  | Add DASH-IF thumbnail support | [#47][I47] | [#61][P61] | Done |
+| 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Ongoing |
 
 For more planned activities see the [project][pt] and the [issue list][il].
 
@@ -40,9 +41,12 @@ priority issues that the DASH-IF would like addressed.
 
 [ev]: https://www.eyevinntechnology.se
 [I24]: https://github.com/Dash-Industry-Forum/livesim2/issues/24
+[I45]: https://github.com/Dash-Industry-Forum/livesim2/issues/45
 [I47]: https://github.com/Dash-Industry-Forum/livesim2/issues/47
 [I53]: https://github.com/Dash-Industry-Forum/livesim2/issues/53
 [P57]: https://github.com/Dash-Industry-Forum/livesim2/pull/57
+[P61]: https://github.com/Dash-Industry-Forum/livesim2/pull/61
+[P63]: https://github.com/Dash-Industry-Forum/livesim2/pull/63
 [l-c]: https://github.com/Dash-Industry-Forum/livesim-content
 [pt]: https://github.com/orgs/Dash-Industry-Forum/projects/7
 [il]: https://github.com/Dash-Industry-Forum/livesim2/issues
