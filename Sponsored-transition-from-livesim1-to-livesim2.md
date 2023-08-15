@@ -7,7 +7,7 @@ The ongoing/finished work is:
 | Nr | What | Issue | PR | Status |
 | -- | ---- | ----- | -- | ------ |
 | 1  | Add automatic TLS certificates | [#24][I24] | [#57][P57] | Done |
-| 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | Machine up, waiting for DNS entry |
+| 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | Done |
 | 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
 | 4  | Add DASH-IF thumbnail support | [#47][I47] | [#61][P61] | Done |
 | 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Ongoing |
