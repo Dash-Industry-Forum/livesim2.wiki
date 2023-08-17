@@ -11,8 +11,16 @@ The ongoing/finished work is:
 | 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
 | 4  | Add DASH-IF thumbnail support | [#47][I47] | [#61][P61] | Done |
 | 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Ongoing |
+| 6  | HTTP redirects for /livesim and /dash/vod for livesim compatibility | [#64][I64] | [#65][P65] | Done |
+| 7  | Make all dash.js livesim test URLs work with livesim2 | [#59][I59] | ? | Ongoing |
+| 8  | Make all shaka-player livesim test URLs work with livesim2 | [#55][I55] | ? | Ongoing |
+| 9  | Provide livesim1 live streams online at https://livesim2.dashif.org | [#49][I49] | - | Ongoing |
+| 10 | Announce on livesim1 that livesim2 will replace livesim | [#56][I56] | - | Ongoing |
+
 
 For more planned activities see the [project][pt] and the [issue list][il].
+
+The next milestone is [v0.7][m1].
 
 **Contract scope**
 
@@ -43,10 +51,17 @@ priority issues that the DASH-IF would like addressed.
 [I24]: https://github.com/Dash-Industry-Forum/livesim2/issues/24
 [I45]: https://github.com/Dash-Industry-Forum/livesim2/issues/45
 [I47]: https://github.com/Dash-Industry-Forum/livesim2/issues/47
+[I49]: https://github.com/Dash-Industry-Forum/livesim2/issues/49
 [I53]: https://github.com/Dash-Industry-Forum/livesim2/issues/53
+[I55]: https://github.com/Dash-Industry-Forum/livesim2/issues/55
+[I56]: https://github.com/Dash-Industry-Forum/livesim2/issues/56
+[I59]: https://github.com/Dash-Industry-Forum/livesim2/issues/59
+[I64]: https://github.com/Dash-Industry-Forum/livesim2/issues/64
 [P57]: https://github.com/Dash-Industry-Forum/livesim2/pull/57
 [P61]: https://github.com/Dash-Industry-Forum/livesim2/pull/61
 [P63]: https://github.com/Dash-Industry-Forum/livesim2/pull/63
+[P65]: https://github.com/Dash-Industry-Forum/livesim2/pull/65
 [l-c]: https://github.com/Dash-Industry-Forum/livesim-content
 [pt]: https://github.com/orgs/Dash-Industry-Forum/projects/7
 [il]: https://github.com/Dash-Industry-Forum/livesim2/issues
+[m1]: https://github.com/Dash-Industry-Forum/livesim2/milestone/1
