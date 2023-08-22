@@ -40,5 +40,25 @@ The following table should include all URL parameters in either [livesim1][lives
 | spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
 | sidx | 1 (=true) | Insert sidx box in every segment |*No*|Yes|
 
+## scte35 parameter
+
+By using the `scte35_x` URL parameter, emsg boxes with SCTE-35 messages will be inserted 1, 2, or 3 times a minute.
+
+| x | dur | starts |
+| - | --- | ------ |
+| 1 | 20s | hh:mm:10 |
+| 2 | 10s | hh:mm:10, hh:mm:40 |
+| 3 | 10a | hh:mm:10, h:mm:36:h:mm:46|
+
+The SCTE-35 emsg boxes are included in the segment that includes the media time which is 7s before the start of the
+SCTE-35 break.
+
+The emsg box uses the schemeIdUri "urn:scte:scte35:2013:bin" and should follow [SCTE-214-1 2022][scte214-1].
+This means that emsg version 1 is used, and the timescale of the emsgbox is the same as the media timescale.
+The emsg payload is a binary SCTE-35 splice_insert message with PTS time based on splice time module MPEG-2 TS
+wrap-around.
+  
+
 [livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator
 [livesim2]: https://github.com/Dash-Industry-Forum/livesim2
+[scte214-1]:https://www.scte.org/standards/library/catalog/scte-214-1-mpeg-dash-for-ip-based-cable-services-part1-mpd-constraints-and-extensions/
