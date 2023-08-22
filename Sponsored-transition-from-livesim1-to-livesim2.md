@@ -13,7 +13,7 @@ The ongoing/finished work is:
 | 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Done |
 | 6  | HTTP redirects for /livesim and /dash/vod for livesim compatibility | [#64][I64] | [#65][P65] | Done |
 | 7  | Make all dash.js livesim test URLs work with livesim2 | [#59][I59] | [#68][P68] [#70][P70] | In Review |
-| 8  | Make all shaka-player livesim test URLs work with livesim2 | [#55][I55] | ? | Ongoing |
+| 8  | Make all shaka-player livesim test URLs work with livesim2 | [#55][I55] | [#74][P74] [#75][P75] | Ongoing |
 | 9  | Provide livesim1 live streams online at https://livesim2.dashif.org | [#49][I49] | - | Done |
 | 10 | Announce on livesim1 that livesim2 will replace livesim | [#56][I56] | - | Ongoing |
 
@@ -63,6 +63,8 @@ priority issues that the DASH-IF would like addressed.
 [P65]: https://github.com/Dash-Industry-Forum/livesim2/pull/65
 [P68]: https://github.com/Dash-Industry-Forum/livesim2/pull/68
 [P70]: https://github.com/Dash-Industry-Forum/livesim2/pull/70
+[P74]: https://github.com/Dash-Industry-Forum/livesim2/pull/74
+[P75]: https://github.com/Dash-Industry-Forum/livesim2/pull/75
 [l-c]: https://github.com/Dash-Industry-Forum/livesim-content
 [pt]: https://github.com/orgs/Dash-Industry-Forum/projects/7
 [il]: https://github.com/Dash-Industry-Forum/livesim2/issues
