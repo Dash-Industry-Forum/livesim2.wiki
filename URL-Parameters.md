@@ -34,7 +34,7 @@ The following table should include all URL parameters in either [livesim1][lives
 | segtimelinenr | 1 (=true) | Generate live MPD using SegmentTimeline with `$Number$` |Yes|Yes|
 | baseurl | url string |Add this top-level BaseURL in all configurations|*No*|Yes|
 | peroff |int > 0 |Period offset in seconds|*No*|Yes|
-| scte35 |int > 0 |Add these many SCTE-35 splice insert periods every minute |*No*|Yes|
+| scte35 |int > 0 |Add these many SCTE-35 splice insert periods every minute |Yes|Yes|
 | utc | string | hyphen-separated list of UTCTiming methods and make into list |Yes|Yes|
 | snr | int | Set startNumber in MPD. -1 translates to no value in MPD (fallback to default = 1) |Yes|Yes|
 | spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
