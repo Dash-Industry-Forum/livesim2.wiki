@@ -42,7 +42,7 @@ The interpretation of this is that all segments are available, both in the futur
 For live content, there is no way of knowing the future segments unless there is a formula to generate
 their URLs. The usage of `ato_inf` is therefore limited to `SegmentTemplate with $Number$`.
 
-### Signaling in the MPD
+## Signaling in the MPD
 
 `availabilityTimeOffset` can be signaled at multiple values in the MPD. In `livesim2`, it is
 only signaled at the `SegmentTemplate` level.
