@@ -10,7 +10,7 @@ The ongoing/finished work is:
 | 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | Done |
 | 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
 | 4  | Add DASH-IF thumbnail support | [#47][I47] | [#61][P61] | Done |
-| 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Ongoing |
+| 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Done |
 | 6  | HTTP redirects for /livesim and /dash/vod for livesim compatibility | [#64][I64] | [#65][P65] | Done |
 | 7  | Make all dash.js livesim test URLs work with livesim2 | [#59][I59] | ? | Ongoing |
 | 8  | Make all shaka-player livesim test URLs work with livesim2 | [#55][I55] | ? | Ongoing |
