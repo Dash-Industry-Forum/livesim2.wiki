@@ -1,4 +1,6 @@
 Since livesim2 comes with some small piece of test content, it is very easy to set up your own server.
+
+## Using stackscript
 One particular example is the following Linode stack script by Peter Chave who sets up a livesim2 service:
 
 https://cloud.linode.com/stackscripts/1189972
@@ -48,3 +50,37 @@ systemctl start livesim2
 ```
 
 One could also add more content by downloading content to an appropriate folder before the service is started and change the `--vodroot` parameter to point to that folder.
+
+## Manually
+
+```sh
+apt update
+apt install -y build-essential
+
+snap install --classic go
+
+# Clone livesim2 repo
+git clone https://github.com/Dash-Industry-Forum/livesim2
+  
+# Build livesim2 app
+cd livesim2
+go mod tidy
+make build
+
+# Download livesim-content and unpack it
+
+cd ../
+git clone https://github.com/Dash-Industry-Forum/livesim-content
+cd livesim-content
+./unpack_all.sh
+
+# Start livesim2 server (interactive) with HTTPS to your domain via Let's Encrypt
+cd ../livesim2
+./out/livesim2 --vodroot ../livesim-content --domains=my.domain.org
+```
+
+To make a service, create a systemd service as above. Some useful options are:
+`--maxrequests=1000 --logformat=journald`
+where the first one limits the number of requests for every IP address per 24h.
+
+
