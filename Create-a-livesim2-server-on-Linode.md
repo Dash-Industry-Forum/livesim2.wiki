@@ -80,7 +80,7 @@ cd ../livesim2
 ```
 
 To make a service, create a systemd service as above. Some useful options are:
-`--maxrequests=1000 --logformat=journald`
+`--maxrequests=1000 --logformat=json`
 where the first one limits the number of requests for every IP address per 24h.
 
 
