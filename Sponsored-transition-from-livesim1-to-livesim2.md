@@ -8,13 +8,13 @@ The ongoing/finished work is:
 | -- | ---- | ----- | -- | ------ |
 | 1  | Add automatic TLS certificates | [#24][I24] | [#57][P57] | Done |
 | 2  | Setup a Linode VM at https://livesim2.dashif.org | - | - | Done |
-| 3  | Make [livesim content][l-c] available | [#53][I53] | - | Ongoing |
+| 3  | Make [livesim content][l-c] available | [#53][I53] | - | Done |
 | 4  | Add DASH-IF thumbnail support | [#47][I47] | [#61][P61] | Done |
 | 5  | Add stpp/IMSC-1 subtitle support (text and image) | [#45][I45] | [#63][P63] | Done |
 | 6  | HTTP redirects for /livesim and /dash/vod for livesim compatibility | [#64][I64] | [#65][P65] | Done |
-| 7  | Make all dash.js livesim test URLs work with livesim2 | [#59][I59] | ? | Ongoing |
+| 7  | Make all dash.js livesim test URLs work with livesim2 | [#59][I59] | [#68][P68] [#70][P70] | In Review |
 | 8  | Make all shaka-player livesim test URLs work with livesim2 | [#55][I55] | ? | Ongoing |
-| 9  | Provide livesim1 live streams online at https://livesim2.dashif.org | [#49][I49] | - | Ongoing |
+| 9  | Provide livesim1 live streams online at https://livesim2.dashif.org | [#49][I49] | - | Done |
 | 10 | Announce on livesim1 that livesim2 will replace livesim | [#56][I56] | - | Ongoing |
 
 
@@ -61,6 +61,8 @@ priority issues that the DASH-IF would like addressed.
 [P61]: https://github.com/Dash-Industry-Forum/livesim2/pull/61
 [P63]: https://github.com/Dash-Industry-Forum/livesim2/pull/63
 [P65]: https://github.com/Dash-Industry-Forum/livesim2/pull/65
+[P68]: https://github.com/Dash-Industry-Forum/livesim2/pull/68
+[P70]: https://github.com/Dash-Industry-Forum/livesim2/pull/70
 [l-c]: https://github.com/Dash-Industry-Forum/livesim-content
 [pt]: https://github.com/orgs/Dash-Industry-Forum/projects/7
 [il]: https://github.com/Dash-Industry-Forum/livesim2/issues
