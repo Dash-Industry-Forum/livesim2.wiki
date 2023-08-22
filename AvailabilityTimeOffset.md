@@ -1,11 +1,9 @@
-## AvailabilityTimeOffset
-
 The MPD attribute `availabilityTimeOffset´ (ato) can be used to signal that segments are available at an
 offst time compared to the value derived from the the normal attributes in the MPD.
 
 A positive value `ato=X` means that the segment is available `X` seconds earlier.
 
-### Low-latency signaling
+## Low-latency signaling
 
 A particular use case is for (chunked) low-latency segments where a positive `ato` value is used
 together with `availabilityTimeComplete="false"` in the MPD to signal that a partial segments are
@@ -24,7 +22,7 @@ which results in a source with
 For an MPD with `SegmentTimeline`, the manifest is changed to be updated as soon as the partial
 segment is available, and the `publishTime@MPD` is updated to signal that time.
 
-### Full segments
+## Full segments
 
 Another use case is for full segments. This is specified by not having a chunk duration set in the
 URL. In this case, full segments are made available earlier, and the MPD is changed to reflect that
@@ -33,6 +31,8 @@ by publishing segments at a shifted time, as also reflected by `publishTime@MPD`
 A special case is an `infinite` value of `availabilityTimeOffset`. This means that all segments
 are available. In `livesim2`, that value can only be used together with `SegmentTemplate with $Number$`,
 and not with `SegmentTimeline`.
+
+## Infinite availabilityTimeOffset
 
 An infinite `availabilitityTimeOffset` is signaled in the URL as
 
