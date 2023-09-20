@@ -48,7 +48,7 @@ By using the `scte35_x` URL parameter, emsg boxes with SCTE-35 messages will be 
 | - | --- | ------ |
 | 1 | 20s | hh:mm:10 |
 | 2 | 10s | hh:mm:10, hh:mm:40 |
-| 3 | 10a | hh:mm:10, h:mm:36:h:mm:46|
+| 3 | 10s | hh:mm:10, h:mm:36:h:mm:46|
 
 The SCTE-35 emsg boxes are included in the segment that includes the media time which is 7s before the start of the
 SCTE-35 break.
