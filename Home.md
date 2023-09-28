@@ -1,15 +1,28 @@
 # Welcome to the livesim2 wiki!
 
 **livesim2** is an initiative of the [DASH Industry Forum][DASH-IF] to establish a new more flexible and performant emulated live DASH
-source for testing evaluation of clients and other system components.
+source for testing of live DASH streaming to clients and other system components.
 
-The URL structure used is very close to
-`dash-live-source-simulator (livesim1)` [livesim1].
-Many features from [livesim1][livesim1] are not yet implemented, but instead there are new features, much wider content support,
-and easier deployment.
+The URL structure used is very close to `dash-live-source-simulator (livesim1)` [livesim1], and most URLs
+should still work with livesim2.
 
-All controlling parameters are coded as `/key_val` parts of the URL and inserted before the actual asset part of the
-URL.
+## Advantages of livesim2 compared to livesim1
+
+A few of the advantages of livesim2 are:
+
+* Livesim2 requires much less resources and is much easier to set up for local deployment or online with HTTPS via
+Let's Encrypt support. Some short test content comes bundled with the source code, but there is also longer content
+available at [livesim-content](livesim-content).
+
+* Livesim2 is also much less limited in what content it supports. The assets can now have a duration which is an
+integral number of milliseconds instead of seconds and the same is true for the average segment duration.
+This makes it possible to use 29.97fps video content and 25fps content with 1.92s segments.
+
+* No need for a special content preparation step.
+
+* Support for both SegmenTemplate with $Number$ and SegmentTimeline with $Time$ input VoD content
+
+* Automatically generated subtitles with timing information in either wvtt or stpp format 
 
 ## By whom
 
@@ -24,6 +37,8 @@ or convince your organisation to sponsor Eyevinn or other development organisati
 new issues you desire.
 
 [livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator.wiki
+[livesim-content]: https://github.com/Dash-Industry-Forum/livesim-content
+[livesim2-online]: https://livesim2.dashif.org
 [DASH-IF]: http://dashif.org/
 [Eyevinn]: https://www.eyevinntechnology.se
 [members]: http://dashif.org/members/
