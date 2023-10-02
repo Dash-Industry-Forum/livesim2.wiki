@@ -20,7 +20,7 @@ The ongoing/finished work is:
 
 For more planned activities see the [project][pt] and the [issue list][il].
 
-The next milestone is [v0.8][m2].
+The next milestone is [v0.9][m3].
 
 **Contract scope**
 
@@ -70,3 +70,4 @@ priority issues that the DASH-IF would like addressed.
 [il]: https://github.com/Dash-Industry-Forum/livesim2/issues
 [m1]: https://github.com/Dash-Industry-Forum/livesim2/milestone/1
 [m2]: https://github.com/Dash-Industry-Forum/livesim2/milestone/2
+[m3]: https://github.com/Dash-Industry-Forum/livesim2/milestone/3
