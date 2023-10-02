@@ -20,17 +20,18 @@ However, for easy local testing, one may instead use a server running on localho
 In that case, the player URL will also use the http scheme, and playback should work nicely
 on Safari (version 16 or older) and Firefox (version 117 and older).
 
-On Chrome (versions from 2022 onward), however, there seems to be a security limitation
-that disallows local content to be loaded from a networked instance. This is discussed [here][cors-private].
+On Chrome (versions from 2022 onward), however, there is a security limitation
+that disallows local content to be loaded from a networked instance, unless a special CORS header
+`Access-Control-Allow-Private-Network` is set. This is discussed [here][cors-private].
 
-The error message seen could look like:
+This has been added to the Akamai site hosting the dash.js reference client. With this extra header
+local content (with normal CORS headers) can be played back in a networked dash.js player, but only
+if that player is served via https. Since other browsers do not support the combination of an
+https-player and local http content, there is no common way to server local http content from a
+networked browser player.
 
-```
-Access to XMLHttpRequest at 'http://localhost:8888/livesim2/testpic_2s/Manifest.mpd' from origin 'http://reference.dashif.org' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `local`.
-```
-
-It is currently unclear how to get around this, but setting an extra CORS header `Access-Control-Allow-Private-Network`
-in the livesim2 response does not seem to be enough, since the request is not even done.
+To remedy this, livesim2 will (from v0.9) proxy the networked browser players when the server runs on http.
+This works well for dash.js, and should work for other players as well.
 
 ## Limitations on autoPlay
 
