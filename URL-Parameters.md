@@ -28,7 +28,7 @@ The following table should include all URL parameters in either [livesim1][lives
 | periods | int > 0 | Make this number of periods per hour |Yes|Yes|
 | xlink | int > 0 | Make this number of xlink periods per hour |*No*|Yes|
 | etp | int > 0 | Make this number of early terminated periods per hour |*No*|Yes|
-| etpDuration | int > 0 | Add a presentation duration for multiple periods |*No*|Yes|
+| etpDuration | int > 0 | Add early terminated period duration for multiple periods |*No*|Yes|
 | insertad | 1 (=true) | Insert an ad via xlink |*No*|Yes|
 | continuous | 1 (=true) | Insert period continuity signaling (only valid when periods is set) |Yes|Yes|
 | segtimelinenr | 1 (=true) | Generate live MPD using SegmentTimeline with `$Number$` |Yes|Yes|
