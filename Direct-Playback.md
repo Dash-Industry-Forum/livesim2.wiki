@@ -30,7 +30,7 @@ if that player is served via https. Since other browsers do not support the comb
 https-player and local http content, there is no common way to server local http content from a
 networked browser player.
 
-To remedy this, livesim2 will (from v0.9) proxy the networked browser players when the server runs on http.
+To remedy this, livesim2 (from v0.9) proxies the networked browser players when the server runs on http.
 This works well for dash.js, and should work for other players as well.
 
 ## Limitations on autoPlay
