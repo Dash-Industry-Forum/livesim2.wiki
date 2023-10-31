@@ -1,17 +1,14 @@
-DASH-IF has sponsored [Eyevinn Technology][ev] to develop livesim2 and migrate livesim to livesim2 during Aug-Oct 2023.
+DASH-IF sponsored [Eyevinn Technology][ev] to develop livesim2 and migrate livesim to livesim2 during Aug-Oct 2023.
 For more details on the contract, see further below.
 
-The ongoing work is defined in Milestone [v1.0][m4].
-The closed v1.0 issues are [here][m4-closed].
-
-For more planned activities see the [project][pt] and the [issue list][il].
-
-Lists of work in the previous milestones of this sponsored project are
-also available:
+This work is now finished and release 1.0 of livesim2 has been made.
+On the way, there were 4 milestones.
+Mor information about these is available here:
 
 * Milestone [v0.7 (closed issues)][m1-closed]
 * Milestone [v0.8 (closed issues)][m2-closed]
 * Milestone [v0.9 (closed issues)][m3-closed]
+* Milestone [v1.0 (closed issues)][m4-closed]
 
 **Contract scope**
 
@@ -45,5 +42,4 @@ priority issues that the DASH-IF would like addressed.
 [m1-closed]: https://github.com/Dash-Industry-Forum/livesim2/milestone/1?closed=1
 [m2-closed]: https://github.com/Dash-Industry-Forum/livesim2/milestone/2?closed=1
 [m3-closed]: https://github.com/Dash-Industry-Forum/livesim2/milestone/3?closed=1
-[m4]: https://github.com/Dash-Industry-Forum/livesim2/milestone/4
 [m4-closed]: https://github.com/Dash-Industry-Forum/livesim2/milestone/4?closed=1
