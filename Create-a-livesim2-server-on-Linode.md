@@ -5,6 +5,7 @@ One particular example is the following Linode stack script by Peter Chave who s
 
 https://cloud.linode.com/stackscripts/1189972
 
+*Note, the required Go version is now 1.21 (has been changed below)!*
 
 ```sh
 #!/bin/bash
@@ -16,8 +17,8 @@ apt install -y build-essential
   
 # Install GO
 cd /root
-wget https://go.dev/dl/go1.20.5.linux-amd64.tar.gz
-rm -rf /usr/local/go && tar -C /usr/local -xzf go1.20.5.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.21-3.linux-amd64.tar.gz
+rm -rf /usr/local/go && tar -C /usr/local -xzf go1.21.3.linux-amd64.tar.gz
 export PATH=$PATH:/usr/local/go/bin
   
 # Clone livesim2 repo
