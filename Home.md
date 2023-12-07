@@ -20,7 +20,7 @@ This makes it possible to use 29.97fps video content and 25fps content with 1.92
 
 * No need for a special content preparation step.
 
-* Support for both SegmenTemplate with \$Number\$ and SegmentTimeline with \$Time\$ input VoD content
+* Support for both SegmentTemplate with `$Number$` and SegmentTimeline with `$Time$` input VoD content
 
 * Automatically generated subtitles with timing information in either wvtt or stpp format 
 
