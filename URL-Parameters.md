@@ -41,6 +41,7 @@ The following table should include all URL parameters in either [livesim1][lives
 | snr | int | Set startNumber in MPD. -1 translates to no value in MPD (fallback to default = 1) |Yes|Yes|
 | spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
 | sidx | 1 (=true) | Insert sidx box in every segment |*No*|Yes|
+| patch | int > 0 | Insert PatchLocation element in the URL |*Yes*|No|
 
 ## scte35 parameter
 
@@ -59,7 +60,32 @@ The emsg box uses the schemeIdUri "urn:scte:scte35:2013:bin" and should follow [
 This means that emsg version 1 is used, and the timescale of the emsgbox is the same as the media timescale.
 The emsg payload is a binary SCTE-35 splice_insert message with PTS time based on splice time module MPEG-2 TS
 wrap-around.
-  
+
+## Query-string time specification
+
+There are a few query-string parameters that can be used to specify the wall-clock time that livesim2 uses
+to generate a response. In this way, it is possible to get the response corresponding to a request at
+a specific time in the past or in the future.
+
+The parameters are
+
+| parameter | value | meaning |
+| ----------| ----- | ------- |
+| nowMs | int | Time since epoch start 1970-01-01 in milliseconds |
+| nowDate | ISO 8601 timestamp | A UTC time specified (will be converted to nowMS as milliseconds + 1) |
+| publishTime | ISO 8601 timestamp | similar to nowDate, but used to fetch an MPD with a certain publishTime |
+
+With these timestamps, one can for example ask for a segment at a specific time and see it it is available:
+
+`livesim2/asset/video/2323322.cmfv?nowMS=1713528527000`.
+
+It also applies to MPD Patch where one can ask for a patch relative a publishTime with a nowDate 18s later.
+
+`/patch/.../Manifest.mpp?publishTime=2024-04-16T07:34:38Z&nowDate=2024-04-16T07:34:56Z"`
+
+This request will generate the same MPD patch document totally independent of the current wall-clock time.
+
+*Note.In general, it should be possible to use an RFC-3339 timestamp instead of an ISO 8601 timestamp*.
 
 [livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator
 [livesim2]: https://github.com/Dash-Industry-Forum/livesim2

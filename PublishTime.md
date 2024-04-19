@@ -21,3 +21,6 @@ the publishTime is shifted with the same amount to signal that the last segment 
 the MPD is available that same amount earlier than its end time.
 
 The publishTime value is cropped to millisecond accuracy with trailing zeroes suppressed.
+
+It is possible to request an MPD with a specific publishTime by specifying a query string
+like `publishTime=X` where X is an ISO 8601/RFC-3339 timestamp.
