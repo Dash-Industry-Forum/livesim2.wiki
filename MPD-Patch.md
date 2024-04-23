@@ -49,7 +49,7 @@ behavior, as is explained in the next chapter.
 In particular, one can ask for a DASH Patch with a `publishTime` and a `nowDate`
 that is e.g. 18s later as
 
-`https://livesim2.dashif.org/patch/livesim2/livesim2/patch_60/segtimeline_1/testpic_2s/Manifest.mpp?publishTime=2024-04-16T07:34:38Z&nowDate=2024-04-16T07:34:56Z"`
+`https://livesim2.dashif.org/patch/livesim2/livesim2/patch_60/segtimeline_1/testpic_2s/Manifest.mpp?publishTime=2024-04-16T07:34:38Z&nowDate=2024-04-16T07:34:56Z`
 
 (Here the dates are not URL-encoded).
 By choosing nowDate to be the same value or 1s after publishTime one can also see
