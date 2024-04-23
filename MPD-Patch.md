@@ -1,4 +1,4 @@
-# MPD Patch
+## About patch support
 
 MPD Patch was introduced in DASH 4'th edition, and is a way to ask for a diff
 between the latest MPD and one published at an earlier time.
@@ -24,7 +24,7 @@ and will contain an MPD Patch URL in the `PatchLocation` element like:
 The MPD patch will contain the publishTime of the latest MPD and the difference. If there is no
 update yet, the new publishTime will be the same as the one asked for.
 
-## Time interval
+### Time interval
 
 A patch is only available during a limited time interval.
 
@@ -42,7 +42,7 @@ If a request is made later than this, livesim2 will respond with `410 Gone`.
 One can use query-string parameters, to see this
 behavior, as is explained in the next chapter.
 
-## Reproducible tests
+### Reproducible patch generation
 
 `livesim2` allows for specifying the wall-clock time that should be used for generating responses.
 
