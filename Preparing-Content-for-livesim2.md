@@ -66,17 +66,19 @@ At startup, init segments with encryption boxes are generated.
 
 ### Pre-encrypted content
 
-Pre-encrypted content is to a big extent not tested. A few of the issues are
+Pre-encrypted content is to a big extent not tested, but in [Issue 23][issue23] a Widevine-encrypted
+VoD video sequence was successfully made into a live stream using liesim2.
 
-1. Propagation of ContentProtection information in the MPD for less well-known encryption schemes
-2. Audio resegmentation if the audio segment durations do not match video perfectly
+There are couple of points that may require more study and changes to the code
+1. Unknown MPD elements like less frequent ContentProtection headers may be dropped by the MPD parser
+2. Audio resegmentation if the audio segment durations do not match video perfectly. This resegmentation
+   does not handle encryption boxes properly.
 
-The first issue is due to the complete decomposition of the MPD that is done by the XML parser in livesim2.
-In this process some namespaces may be moved to other places, and unknown parameter/namespaces will be dropped.
-Pre-encrypted content is detected at start, and no encrypted init segments are generated.
+Pre-encrypted content is detected at the initial content parsing, and no encrypted init segments are generated.
 
-It should be noted that some packagers, like shaka-packager, encrypts VoD content leaving the first segment(s)
-unencrypted for fast start. This is not good for looping the content.
+It should be noted that some packagers, like shaka-packager, by default leaves the first segment(s) of
+unencrypted, even when encrypting the asset. This is for faster startup of the VoD asset, but
+is not good for looping the content.
 
 #### Shaka-packager settings
 
@@ -89,7 +91,7 @@ To avoid a non-encrypted start and sidx boxes in the segments, the following two
 ## Trouble-shooting
 
 The first step is to verify that the asset could be read properly.
-For this, one could look at the initial log as the `vodroot` tree of
+For this, one can look at the initial log output as the `vodroot` tree of
 assets is scanned and parsed as part of the startup.
 
 Warnings like:
@@ -103,8 +105,9 @@ indicate that an asset has not been loaded. In this case, it gives an indication
 that the SegmentTemplate is not found in the AdaptationSet.
 
 All assets that have been loaded should be visible in the listings available
-from the startpage at `http://localhost:8888` under `/assets` and `/vod`.
+from the server at `/assets` and `/vod`.
 For an example, look at the [public livesim2 deployment][public-livesim2].
 
 [public-livesim2]: https://livesim2.dashif.org
 [editlist-issue]: https://github.com/Dash-Industry-Forum/livesim2/issues/210
+[issue23]: https://github.com/Dash-Industry-Forum/livesim2/issues/213
