@@ -55,7 +55,7 @@ from CTA-WAVE.
 
 ## Sidx boxes
 
-There should be no sidx boxes in the segments, since they are not updated.
+A single sidx box at the start of each segment should be fine. Its time will be updated and its timescale aligned with the timescale of the media timeline.
 
 ## Encryption
 
@@ -66,19 +66,16 @@ At startup, init segments with encryption boxes are generated.
 
 ### Pre-encrypted content
 
-Pre-encrypted content is to a big extent not tested, but in [Issue 23][issue23] a Widevine-encrypted
-VoD video sequence was successfully made into a live stream using liesim2.
+Pre-encrypted content should be supported from v1.5.1, see [Issue 23][issue23] for background.
+Note that it is required that the audio segments have exactly the same total duration as the video.
+Ideally, they should also be aligned on the segment level.
 
-There are couple of points that may require more study and changes to the code
-1. Unknown MPD elements like less frequent ContentProtection headers may be dropped by the MPD parser
-2. Audio resegmentation if the audio segment durations do not match video perfectly. This resegmentation
-   does not handle encryption boxes properly.
 
-Pre-encrypted content is detected at the initial content parsing, and no encrypted init segments are generated.
+### Half-encrypted content
 
 It should be noted that some packagers, like shaka-packager, by default leaves the first segment(s) of
 unencrypted, even when encrypting the asset. This is for faster startup of the VoD asset, but
-is not good for looping the content.
+is not good for looping the content. Use the appropriate option to turn that feature off, see below
 
 #### Shaka-packager settings
 
