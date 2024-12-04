@@ -11,6 +11,10 @@ EZDRM has been integrated in the [public instance][public-instance].
 It has been tested successfully with Widevine and dash.js,
 but it should also work with PlayReady.
 
+The License Acquisition URL is provided in the MPD using the DASH-IF
+LaURL element for both ECCP and other DRM systems. For some clients,
+that URL may be fed into the player with some other means.
+
 ## Configuration of external DRMs
 
 The configuration of external DRMs is done via an extra
