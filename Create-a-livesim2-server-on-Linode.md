@@ -88,6 +88,6 @@ systemctl enable livesim2
 systemctl start livesim2
 ```
 
-One could also add more content by downloading content to an appropriate folder before the service is started and change the `--vodroot` parameter to point to that folder.
+One could also add more content by downloading content to an appropriate folder before the service is started and change the `--vodroot` parameter to point to that folder (unless the default folder ./vod is appropriate).
 
 
