@@ -37,6 +37,7 @@ The following table should include all URL parameters in either [livesim1][lives
 | traffic | string | Periodic traffic problems using one or more BaseURLs |*Yes*|No|
 | peroff |int > 0 | Period offset in seconds |*No*|Yes|
 | scte35 |int > 0 | Add these many SCTE-35 splice insert periods every minute |Yes|Yes|
+| sgai | string | Server-Guided Ad Insertion ad-break schedule, e.g. `30:20` or `p60:20` (see [[Server-Guided-Ad-Insertion]]) |Yes|**No**|
 | utc | string | hyphen-separated list of UTCTiming methods and make into list |Yes|Yes|
 | snr | int | Set startNumber in MPD. -1 translates to no value in MPD (fallback to default = 1) |Yes|Yes|
 | spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
@@ -60,6 +61,17 @@ The emsg box uses the schemeIdUri "urn:scte:scte35:2013:bin" and should follow [
 This means that emsg version 1 is used, and the timescale of the emsgbox is the same as the media timescale.
 The emsg payload is a binary SCTE-35 splice_insert message with PTS time based on splice time module MPEG-2 TS
 wrap-around.
+
+## sgai parameter
+
+The `sgai_` parameter signals **Server-Guided Ad Insertion** (DASH 6th-edition Alternative-MPD
+Replace) ad breaks in the live MPD. The value is the break schedule — fixed (`30:20` or a
+comma-separated list) or periodic (`p60:20`) — optionally followed by `;key=val` options. Ad
+creatives are placed under `<vodroot>/ads/` and personalized per viewer via the `sessionId`
+and `interests` query parameters.
+
+See [[Server-Guided-Ad-Insertion]] for the full description, the grammar, the ad-pod selection
+rules and the monitoring endpoints.
 
 ## Query-string time specification
 
