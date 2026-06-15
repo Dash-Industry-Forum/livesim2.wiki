@@ -89,11 +89,13 @@ yields a gapless two-ad pod.
 ## The AD BREAK slate
 
 Inside a break window the clear (non-DRM) AVC video track serves a generated
-"AD BREAK / #&lt;event id&gt; / &lt;countdown&gt;" slate instead of the normal content. It is
-encoded against the representation's own SPS/PPS, mirrors the replaced segment's sample timing
-and per-sample sizes (so frame rate and bitrate match), and splices into the track with no
-init change. It also works with low-latency (chunked) delivery — the slate is chunked exactly
-like normal segments.
+"AD BREAK / #&lt;event id&gt; / &lt;countdown&gt;" slate instead of the normal content. The slate
+video is generated on the fly with [**hi264**](https://github.com/Eyevinn/hi264), a pure-Go
+H.264 generator, so it fits perfectly into the original video: it is encoded against the
+representation's own SPS/PPS, mirrors the replaced segment's sample timing and per-sample sizes
+(so frame rate and bitrate match), and splices into the track with no init change and no
+parameter-set break. It also works with low-latency (chunked) delivery — the slate is chunked
+exactly like normal segments.
 
 ## Beacons and monitoring
 
