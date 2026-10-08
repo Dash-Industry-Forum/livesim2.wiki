@@ -28,6 +28,10 @@ This makes it possible to use 29.97fps video content and 25fps content with 1.92
 
 This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit industry association established to catalyze the adoption of MPEG-DASH. The base of this service has been made developed and made available by [Eyevinn Technology][Eyevinn] which is one of many [members] of DASH-IF.
 
+## Status reports
+
+* [Q3 2026 report (PDF)][report-2026-Q3]
+
 ## Sponsoring or Specific Feature Requests
 
 DASH-IF has sponsored work to [[transition from livesim to livesim2|Sponsored-transition-from-livesim1-to-livesim2]].
@@ -42,3 +46,4 @@ new issues you desire.
 [DASH-IF]: http://dashif.org/
 [Eyevinn]: https://www.eyevinntechnology.se
 [members]: http://dashif.org/members/
+[report-2026-Q3]: https://github.com/Dash-Industry-Forum/livesim2/wiki/status/livesim2-Q3-2026-report.pdf
