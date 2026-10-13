@@ -30,7 +30,7 @@ This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit in
 
 ## Status reports
 
-* [Q3 2026 report (PDF)][report-2026-Q3]
+* [[Q3 2026 report|livesim2-Q3-2026-report]] ([PDF][report-2026-Q3])
 
 ## Sponsoring or Specific Feature Requests
 
