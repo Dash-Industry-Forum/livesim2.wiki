@@ -1,77 +1,108 @@
 
-## Parameters implemented in livesim1 and livesim2
+## URL parameters
 
-The following table should include all URL parameters in either [livesim1][livesim1] or [livesim2][livesim2]
+livesim2 is configured by path elements between `/livesim2/` and the asset, each of the form `<key>_<value>`:
 
-| Parameter | Values | Description | livesim2 | livesim1 |
-| --------- | ------ | ----------- | -------- | -------- |
-| tsbd | int | TimeShiftBufferDepth in seconds|Yes|Yes|
-| segtimeline| 1 (=true) | Generate live MPD using SegmentTimeline with `$Time$` |Yes|Yes|
-| ato| float or "inf" | availabilityTimeOffset in seconds (inf = infinity, all segments available) |Yes|Yes|
-| chunkdur | float| Chunk duration for on-the-fly chunking|Yes|Yes|
-| ltgt | int | Low-latency target in milliseconds |Yes|**No**|
-| timesubsstpp | string | List of comma-separated languages with auto-generated `stpp` subtitles |Yes|**No**|
-| timesubswvtt | string | List of comma-separated languages with auto-generated `wvtt` subtitles |Yes|**No**|
-| timesubsdur | int > 0 |Cue duration of generated time subtitles in ms (default 900) |Yes|**No**|
-| timesubsreg | 0 or 1 | Region 0 (bottom) or 1 (top) for time subtitles |Yes|**No**|
-| start or ast | int >= 0 | Sets the availabilityStartTime relative to Epoch |Yes|Yes|
-| stop | int > 0 | Sets the stop time (for time-limited events) |Yes|Yes|
-| startrel | int | Sets relative startTime via Location with start parameter |Yes|Yes|
-| stoprel | int |  Sets relative stopTime via Location with stop parameter |Yes|Yes|
-| dur | int | Sets a presentation duration for multiple periods |*No*|Yes|
-| timeoffset | int | Sets time offset in second vs NTP |*No*|Yes|
-| init | int > 0 | Offset time for early init segment availability |*No*|Yes|
-| mup | int | MinimumUpdatePeriod in seconds |Yes|Yes|
-| modulo | int > 0 | Make this number of time-limited sessions every hour |*No*|Yes|
-| tfdt | 1 (=true) | Use 32-bit tfdt (needs more recent availabilityStartTime) |*No*|Yes|
-| cont | 1 (=true) | Continuous update of MPD AST and segNr |*No*|Yes|
-| periods | int > 0 | Make this number of periods per hour |Yes|Yes|
-| xlink | int > 0 | Make this number of xlink periods per hour |*No*|Yes|
-| etp | int > 0 | Make this number of early terminated periods per hour |*No*|Yes|
-| etpDuration | int > 0 | Add early terminated period duration for multiple periods |*No*|Yes|
-| insertad | 1 (=true) | Insert an ad via xlink |*No*|Yes|
-| continuous | 1 (=true) | Insert period continuity signaling (only valid when periods is set) |Yes|Yes|
-| segtimelinenr | 1 (=true) | Generate live MPD using SegmentTimeline with `$Number$` |Yes|Yes|
-| baseurl | url string | Add this top-level BaseURL in all configurations |*No*|Yes|
-| statuscode | string | Periodic status code responses to segment requests |*Yes*|No|
-| traffic | string | Periodic traffic problems using one or more BaseURLs |*Yes*|No|
-| peroff |int > 0 | Period offset in seconds |*No*|Yes|
-| scte35 |int > 0 | Add these many SCTE-35 splice insert periods every minute |Yes|Yes|
-| sgai | string | Server-Guided Ad Insertion ad-break schedule, e.g. `30:20` or `p60:20` (see [[Server-Guided-Ad-Insertion]]) |Yes|**No**|
-| utc | string | hyphen-separated list of UTCTiming methods and make into list |Yes|Yes|
-| snr | int | Set startNumber in MPD. -1 translates to no value in MPD (fallback to default = 1) |Yes|Yes|
-| spd | int > 0 | suggestedPresentationDelay in seconds |Yes|Yes|
-| sidx | 1 (=true) | Insert sidx box in every segment |*No*|Yes|
-| patch | int > 0 | Insert PatchLocation element in the URL |*Yes*|No|
+    https://livesim2.dashif.org/livesim2/segtimeline_1/tsbd_60/testpic_2s/Manifest.mpd
 
-## scte35 parameter
+The [/urlgen/][urlgen] page builds such URLs from a form, and the [README][readme] describes the larger features in
+detail. livesim2 grew out of [livesim1][livesim1], and most livesim1 URLs still work: the last column says which
+parameters livesim1 has as well.
 
-By using the `scte35_x` URL parameter, emsg boxes with SCTE-35 messages will be inserted 1, 2, or 3 times a minute.
+### Timing and MPD
 
-| x | dur | starts |
-| - | --- | ------ |
-| 1 | 20s | hh:mm:10 |
-| 2 | 10s | hh:mm:10, hh:mm:40 |
-| 3 | 10s | hh:mm:10, h:mm:36:h:mm:46|
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| start or ast | int >= 0 | availabilityStartTime in seconds after the Epoch | Yes |
+| stop | int > 0 | Stop time for a time-limited event | Yes |
+| startrel | int | Start time relative to now, set via a Location element | Yes |
+| stoprel | int | Stop time relative to now, set via a Location element | Yes |
+| timeoffset | float | Offset in seconds added to the server's wall-clock time | Yes |
+| tsbd | int | timeShiftBufferDepth in seconds | Yes |
+| mup | int > 0 | minimumUpdatePeriod in seconds | Yes |
+| spd | int | suggestedPresentationDelay in seconds | Yes |
+| snr | int | startNumber; -1 leaves it out of the MPD (which then means 1) | Yes |
+| utc | hyphen-separated list | UTCTiming methods: `direct`, `head`, `ntp`, `sntp`, `httpxsdate`, `httpxsdatems`, `httpiso`, `httpisoms`, `none`, or `keep` alone to keep those of the VoD MPD | Yes |
+| patch | int > 0 | MPD Patch with this TTL in seconds, see [[MPD-Patch]] | No |
 
-The SCTE-35 emsg boxes are included in the segment that includes the media time which is 7s before the start of the
-SCTE-35 break.
+### Segment addressing and codecs
 
-The emsg box uses the schemeIdUri "urn:scte:scte35:2013:bin" and should follow [SCTE-214-1 2022][scte214-1].
-This means that emsg version 1 is used, and the timescale of the emsgbox is the same as the media timescale.
-The emsg payload is a binary SCTE-35 splice_insert message with PTS time based on splice time module MPEG-2 TS
-wrap-around.
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| segtimeline | `1` or `pattern` | SegmentTimeline with `$Time$`; `pattern` uses a SegmentTimeline Pattern for audio | Yes (`1`) |
+| segtimelinenr | `1` or `pattern` | SegmentTimeline with `$Number$`; `pattern` as above | Yes (`1`) |
+| inbandps | `0` or `1` | AVC and HEVC with in-band parameter sets, signaled as `avc3` and `hev1` | No |
 
-## sgai parameter
+### Low latency
 
-The `sgai_` parameter signals **Server-Guided Ad Insertion** (DASH 6th-edition Alternative-MPD
-Replace) ad breaks in the live MPD. The value is the break schedule — fixed (`30:20` or a
-comma-separated list) or periodic (`p60:20`) — optionally followed by `;key=val` options. Ad
-creatives are placed under `<vodroot>/ads/` and personalized per viewer via the `sessionId`
-and `interests` query parameters.
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| ato | float or `inf` | availabilityTimeOffset in seconds, see [[AvailabilityTimeOffset]] | Yes |
+| chunkdur | float > 0 | Chunk duration in seconds for on-the-fly chunking | Yes |
+| ltgt | int | Low-latency target latency in milliseconds | No |
+| ssras | `asId,value;...` | SegmentSequenceProperties (SSR) per AdaptationSet | No |
+| chunkdurssr | `asId,duration;...` | Chunk duration per AdaptationSet in SSR mode; needs `ssras` | No |
 
-See [[Server-Guided-Ad-Insertion]] for the full description, the grammar, the ad-pod selection
-rules and the monitoring endpoints.
+### Multiple periods
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| periods | int 1-60 | Number of periods per hour | Yes |
+| continuous | `1` | Period continuity signaling; needs `periods` | Yes |
+| xlink | `1` | Completed periods are referenced via XLink; use with `periods` | Yes (as periods per hour) |
+
+### Subtitles and captions
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| timesubsstpp | comma-separated languages | Generated `stpp` (TTML) subtitles showing the UTC time, one track per language | No |
+| timesubswvtt | comma-separated languages | Generated `wvtt` (WebVTT) subtitles, as above | No |
+| timesubsstpc | `langs[;nochange=0\|1][;body=0\|1]` | Experimental paint-model TTML, see [Low-latency subtitles][llsubs] | No |
+| timesubswvtc | `langs[;nochange=0\|1]` | Experimental paint-model WebVTT, as above | No |
+| timesubsdur | int > 0 | Cue duration of generated subtitles in milliseconds (default 900) | No |
+| timesubssegnr | `0` or `1` | Segment number in the cue text (default 1) | No |
+| timesubsreg | `0` or `1` | Region of generated subtitles: 0 bottom, 1 top | No |
+| timecc608 | `<channel>-<lang>[-<mode>[-<modifier>]]` | In-band CTA-608 captions with a UTC clock, for example `CC1-eng`, see the [README][readme] | No |
+
+### Ad signaling
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| scte35 | `1`, `2`, `3`, or a break schedule with options | SCTE-35 ad avails in-band and/or in the MPD, see [SCTE-35 ad-avail signaling][scte35] | Yes (`1`-`3`) |
+| sgai | break schedule with options, e.g. `30:20` or `p60:20` | Server-Guided Ad Insertion (DASH Ed. 6 Alternative MPD), see [[Server-Guided-Ad-Insertion]] | No |
+| svta | break schedule with options | SVTA2053 ad creative signaling, see [SVTA2053 ad creative signaling][svta] | No |
+
+### Content protection and signing
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| drm | package name | Encryption with a DRM package configured with `--drmcfgfile`, see [[DRM-and-Encryption]] | No |
+| eccp | `cbcs` or `cenc` | DASH-IF Enhanced ClearKey Content Protection, see [[DRM-and-Encryption]] | No |
+| c2pa | `vsi` | Experimental C2PA live media signing; needs a server started with `--c2pa`, see [C2PA][c2pa] | No |
+
+### Content steering
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| steer | `loc1,loc2[,...][;options]` | DASH Content Steering between service locations, see [DASH Content Steering][steering] | No |
+| csid | name | Steering group: clients with the same `csid` switch together | No |
+| cdn, sid | | Set by livesim2 in the BaseURLs it generates for steering, not for hand-written URLs | No |
+
+### Annex I and negative tests
+
+| Parameter | Values | Description | livesim1 |
+| --------- | ------ | ----------- | -------- |
+| annexI | `key=value,...` | Query parameters that the MPD asks clients to add to video segment requests, see [[Annex-I-Query-Parameters]] | No |
+| statuscode | `[{code:404,cycle:30,rsq:0,rep:video},...]` | Cyclic HTTP error responses to segment requests: `code` 400-599, `cycle` in seconds, `rsq` the relative sequence number in the cycle, `rep` the Representations (all if left out) | No |
+| traffic | `u50d10,u10d50` | Up (`u`), down (`d`), slow (`s`) and hanging (`h`) intervals in seconds, one pattern per BaseURL; down gives 404, slow delays responses by 2 s, hang by 10 s | No |
+
+### livesim1 parameters that livesim2 does not support
+
+* `modulo` is rejected.
+* `dur`, `init`, `tfdt`, `cont`, `etp`, `etpDuration`, `insertad`, `peroff`, `sidx` and `segtimelineloss` are accepted,
+  so old URLs still parse, but have no effect.
+* `baseurl`, `mpdcallback` and `sts` are not recognized, so a URL with them fails with 404.
+* livesim1 accepted and ignored `sid`; livesim2 uses it for content steering.
 
 ## Query-string time specification
 
@@ -83,11 +114,11 @@ The parameters are
 
 | parameter | value | meaning |
 | ----------| ----- | ------- |
-| nowMs | int | Time since epoch start 1970-01-01 in milliseconds |
+| nowMS | int | Time since epoch start 1970-01-01 in milliseconds |
 | nowDate | ISO 8601 timestamp | A UTC time specified (will be converted to nowMS as milliseconds + 1) |
 | publishTime | ISO 8601 timestamp | similar to nowDate, but used to fetch an MPD with a certain publishTime |
 
-With these timestamps, one can for example ask for a segment at a specific time and see it it is available:
+With these timestamps, one can for example ask for a segment at a specific time and see if it is available:
 
 `livesim2/asset/video/2323322.cmfv?nowMS=1713528527000`.
 
@@ -97,8 +128,13 @@ It also applies to MPD Patch where one can ask for a patch relative a publishTim
 
 This request will generate the same MPD patch document totally independent of the current wall-clock time.
 
-*Note.In general, it should be possible to use an RFC-3339 timestamp instead of an ISO 8601 timestamp*.
+*Note. In general, it should be possible to use an RFC-3339 timestamp instead of an ISO 8601 timestamp*.
 
 [livesim1]: https://github.com/Dash-Industry-Forum/dash-live-source-simulator
-[livesim2]: https://github.com/Dash-Industry-Forum/livesim2
-[scte214-1]:https://www.scte.org/standards/library/catalog/scte-214-1-mpeg-dash-for-ip-based-cable-services-part1-mpd-constraints-and-extensions/
+[readme]: https://github.com/Dash-Industry-Forum/livesim2#readme
+[urlgen]: https://livesim2.dashif.org/urlgen/
+[llsubs]: https://github.com/Dash-Industry-Forum/livesim2#low-latency-subtitles
+[scte35]: https://github.com/Dash-Industry-Forum/livesim2#scte-35-ad-avail-signaling
+[svta]: https://github.com/Dash-Industry-Forum/livesim2#svta2053-ad-creative-signaling
+[c2pa]: https://github.com/Dash-Industry-Forum/livesim2#c2pa-live-media-signing-experimental
+[steering]: https://github.com/Dash-Industry-Forum/livesim2#dash-content-steering
