@@ -45,6 +45,7 @@ This project is organized by the [Dash Industry Forum][DASH-IF], a non-profit in
 
 ## Status reports
 
+* [December 2026 status: what happened since Berlin][status-2026-12] (PDF slides)
 * [[Q3 2026 report|livesim2-Q3-2026-report]] ([PDF][report-2026-Q3])
 
 ## Sponsoring or Specific Feature Requests
@@ -62,3 +63,4 @@ new issues you desire.
 [Eyevinn]: https://www.eyevinntechnology.se
 [members]: http://dashif.org/members/
 [report-2026-Q3]: https://github.com/Dash-Industry-Forum/livesim2/wiki/status/livesim2-Q3-2026-report.pdf
+[status-2026-12]: https://github.com/Dash-Industry-Forum/livesim2/wiki/status/livesim2-status-2026-12.pdf
