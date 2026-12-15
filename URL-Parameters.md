@@ -98,10 +98,13 @@ parameters livesim1 has as well.
 
 ### livesim1 parameters that livesim2 does not support
 
-* `modulo` is rejected.
-* `dur`, `init`, `tfdt`, `cont`, `etp`, `etpDuration`, `insertad`, `peroff`, `sidx` and `segtimelineloss` are accepted,
-  so old URLs still parse, but have no effect.
+* `modulo` is rejected with 400 Bad Request.
 * `baseurl`, `mpdcallback` and `sts` are not recognized, so a URL with them fails with 404.
+* `cont`, `dur`, `etp`, `etpDuration`, `init`, `insertad`, `peroff`, `segtimelineloss`, `sidx` and `tfdt` are accepted
+  by v1.15.3 and earlier releases, which do not act on them. From the next release they are not recognized either,
+  so a URL with one of them fails with 404.
+* Instead of inserting a `sidx` on request (`sidx_1`), livesim2 keeps the `sidx` of VoD segments that have one and
+  updates it to match the live segment; chunked low-latency segments are sent without it.
 * livesim1 accepted and ignored `sid`; livesim2 uses it for content steering.
 
 ## Query-string time specification

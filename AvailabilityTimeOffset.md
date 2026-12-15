@@ -19,6 +19,20 @@ which results in a source with
     chunk duration = 0.5s
     availabilityTimeComplete = false (implicit)
 
+From the next release (after v1.15.3), such an MPD also gets the signaling that the DASH-IF guidelines
+for low-latency modes (IOP part 9) recommend:
+
+- the profile `http://www.dashif.org/guidelines/low-latency-live-v5` in `MPD@profiles`
+- a `Resync` element with `@type="0"` in each AdaptationSet, since every chunk starts with a `moof` box.
+  `@dT` is the longest chunk in the AdaptationSet's timescale. Chunks end on whole samples, so for
+  1 s chunks of 48 kHz AAC, `@dT` is 47 frames (48128), not 48000
+- an `InbandEventStream` with `schemeIdUri="urn:mpeg:dash:event:2012"` and `value="1"` (MPD validity
+  expiration events). It is left out with `periods_`, since livesim2 does not write those events into
+  the segments
+- `@qualityRanking` in AdaptationSets with more than one Representation, 1 for the highest bandwidth
+
+There is no `LeapSecondInformation`, since no leap seconds are expected before 2035.
+
 For an MPD with `SegmentTimeline`, the manifest is changed to be updated as soon as the partial
 segment is available, and the `publishTime@MPD` is updated to signal that time.
 
