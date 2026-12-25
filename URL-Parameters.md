@@ -79,7 +79,8 @@ parameters livesim1 has as well.
 | --------- | ------ | ----------- | -------- |
 | drm | package name | Encryption with a DRM package configured with `--drmcfgfile`, see [[DRM-and-Encryption]] | No |
 | eccp | `cbcs` or `cenc` | DASH-IF Enhanced ClearKey Content Protection, see [[DRM-and-Encryption]] | No |
-| c2pa | `vsi` | Experimental C2PA live media signing; needs a server started with `--c2pa`, see [C2PA][c2pa] | No |
+| c2pa | `vsi` or `seg` | Experimental C2PA live media signing with Verifiable Segment Info (`vsi`) or, from the next release (after v1.15.3), per-segment manifests (`seg`); needs a server started with `--c2pa`, see [[C2PA-Live-Media-Signing]] | No |
+| c2paalg | `ed25519`, `es256` or `ps256` | Signing algorithm of `c2pa_seg` (default `ed25519`), from the next release (after v1.15.3) | No |
 
 ### Content steering
 
@@ -140,6 +141,5 @@ This request will generate the same MPD patch document totally independent of th
 [llsubs]: https://github.com/Dash-Industry-Forum/livesim2#low-latency-subtitles
 [scte35]: https://github.com/Dash-Industry-Forum/livesim2#scte-35-ad-avail-signaling
 [svta]: https://github.com/Dash-Industry-Forum/livesim2#svta2053-ad-creative-signaling
-[c2pa]: https://github.com/Dash-Industry-Forum/livesim2#c2pa-live-media-signing-experimental
 [steering]: https://github.com/Dash-Industry-Forum/livesim2#dash-content-steering
 [ingest]: https://github.com/Dash-Industry-Forum/livesim2#cmaf-ingest-support

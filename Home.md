@@ -29,7 +29,8 @@ and in-band CTA-608 captions
 
 * Ad signaling and insertion: SCTE-35 ad avails, Server-Guided Ad Insertion (SGAI) and SVTA2053 ad creative signaling
 
-* Encryption with DASH-IF ECCP (ClearKey) or commercial DRMs via CPIX, and experimental C2PA live media signing
+* Encryption with DASH-IF ECCP (ClearKey) or commercial DRMs via CPIX, and experimental
+[[C2PA live media signing|C2PA-Live-Media-Signing]]
 
 * DASH Content Steering, MPD Patch and Annex I query parameters
 
