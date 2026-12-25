@@ -42,6 +42,7 @@ parameters livesim1 has as well.
 | ltgt | int | Low-latency target latency in milliseconds | No |
 | ssras | `asId,value;...` | SegmentSequenceProperties (SSR) per AdaptationSet | No |
 | chunkdurssr | `asId,duration;...` | Chunk duration per AdaptationSet in SSR mode; needs `ssras` | No |
+| prft | `0` or `1` | `prft` boxes with the UTC time of the first frame in front of each segment or chunk, from the next release (after v1.15.3), see the [README][readme]. Off by default, but on for [CMAF ingest][ingest] | No |
 
 ### Multiple periods
 
@@ -141,3 +142,4 @@ This request will generate the same MPD patch document totally independent of th
 [svta]: https://github.com/Dash-Industry-Forum/livesim2#svta2053-ad-creative-signaling
 [c2pa]: https://github.com/Dash-Industry-Forum/livesim2#c2pa-live-media-signing-experimental
 [steering]: https://github.com/Dash-Industry-Forum/livesim2#dash-content-steering
+[ingest]: https://github.com/Dash-Industry-Forum/livesim2#cmaf-ingest-support
