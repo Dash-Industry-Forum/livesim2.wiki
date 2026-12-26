@@ -19,7 +19,7 @@ C2PA 2.5 has two methods for live video, and livesim2 has a URL option for each:
 | MPD | `InbandEventStream` for the `emsg` boxes | unchanged |
 | Algorithm for the segments | Ed25519 | `c2paalg_ed25519` (default), `c2paalg_es256` or `c2paalg_ps256` |
 | Low-latency chunks (`chunkdur_`) | no | yes, with an experimental placement of the box (see below) |
-| Encryption (`drm_`, `eccp_`) | no | no |
+| Encryption (`eccp_`, `drm_`) | no | yes, also for pre-encrypted assets (see below) |
 | After a server restart | fetch the init segment again, since the session keys are new | the IDs change, unless the server has a fixed `--c2paseed` |
 
 Neither can be combined with `ssras_`, and `c2pa_vsi` not with generated time subtitles or `inbandps_1` either.
@@ -103,6 +103,18 @@ latency and ultra-low latency.
 The page is served at `/c2pa/demo/` by a server started with `--c2pa --c2pademodir web/c2pa-demo`. It needs a dash.js
 build with C2PA validation, which dash.js has not released yet ([dash.js PR #5102][dashjs-5102]). The
 [README][readme-demo] tells how to build it.
+
+## Encrypted streams
+
+From the next release (after v1.15.3), `c2pa_seg` also signs encrypted streams, for example with ClearKey:
+
+    https://livesim2.dashif.org/livesim2/c2pa_seg/eccp_cbcs/testpic_2s/Manifest.mpd
+
+The segments are encrypted first and signed afterwards, since a C2PA hash covers the bytes of a segment as they are
+stored. A player or c2patool can then validate a segment without the key, and a player can do it before the segment is
+decrypted. The signature covers the encrypted samples, so it does not tell whether the player has the right key.
+
+See [[DRM-and-Encryption]] for `eccp_` and `drm_`.
 
 ## Low latency and the placement of the box
 
